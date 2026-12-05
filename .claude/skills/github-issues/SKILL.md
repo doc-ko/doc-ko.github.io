@@ -20,10 +20,10 @@ Tell the user about the broken server once, then carry on with `gh`.
 
 ## Before creating
 
-Issues are public the moment they exist, so how much to confirm depends on who chose the content:
+Issues are public the moment they exist, so check the content, but don't ask first:
 
-- The user dictated the issue ("issue: ..."): create it, then report the number and link.
-- You are proposing issues (from TODOs, notes, or a review): list the candidates with a line each and let the user pick before creating anything.
+- The work comes from the user's request, or they dictated the issue ("issue: ..."): create it, then report the number and link.
+- You are mining issues from TODOs, notes, or a review (many candidates, none asked for): list them with a line each and let the user pick before creating anything.
 
 Search for duplicates first (`search_issues`, or `gh issue list --search`).
 Read the relevant code before writing a bug, so the issue can name the likely cause and the file. A bug report that points at `src/styles/pages.css` is far easier to pick up than one that only describes the symptom.

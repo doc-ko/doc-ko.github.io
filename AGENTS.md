@@ -17,10 +17,9 @@ Astro site for Karl Oberio, deployed to GitHub Pages at `oberio.me`. Its homepag
 
 ## Tracking work
 
-Issues track development, configuration and maintenance work: code, build and deploy, dependencies, styling, docs tooling and agent instructions. Open or find the issue before any file changes.
+Issues track development, configuration and maintenance work: code, build and deploy, dependencies, styling, docs tooling and agent instructions. Find or open the issue before any file changes.
 
-- Look for an existing issue first (`gh issue list --search`). If none fits, propose one and wait for a yes before creating it. Use the `github-issues` skill for the wording, labels and links.
-- If the owner dictated the issue ("issue: ..."), create it straight away.
+- Look for an existing issue first (`gh issue list --search`). If none fits, create one straight away without asking, and tell the owner its number and link. Use the `github-issues` skill for the wording, labels and links.
 - Do not start an issue that is blocked by an open one. Say what blocks it.
 - Put `Refs #N` in the commit message and `Closes #N` in the PR body, so a PR that finishes only part of an issue does not close it.
 - Write PR bodies in the shape of `.github/pull_request_template.md`. Add a section to the template only when a real need comes up, not in advance.
@@ -52,11 +51,10 @@ The pull-request check on GitHub only runs `npm run build`, to keep it fast. The
 
 ## Dev server
 
-The user runs `npm run dev` themselves and uses it as their live preview.
+The user usually has `npm run dev` running on port 4321 as their live preview.
 
-- Do not start your own dev server, on any port.
-- Never stop one: no `pkill`, `killall`, or `kill` on `astro` or `node` processes, since that can take down the user's server.
-- To check a change visually, point `agent-browser` at http://localhost:4321 and, if nothing is listening there, ask the user to start `npm run dev`.
+- To preview a change, use the server on 4321 if it serves the checkout you are working in. Otherwise start your own on a free port (`npm run dev -- --port 4324`), open it for the owner with `open`, and tell them the URL. Check it visually with `agent-browser`.
+- Only stop a server you started.
 - To check that the site compiles, run `npm run build`.
 - Astro caches each post's rendered HTML, keyed on the file's text and not on the plugin code. After changing a Markdown plugin (`src/lib/remark*.js`, `markdownPlugins.js`) the dev server and `npm run build` keep serving the old render. Delete `.astro/data-store.json` and `node_modules/.astro/data-store.json` before building, and for the running dev server change the post file (a blank line is enough) instead of stopping it.
 
