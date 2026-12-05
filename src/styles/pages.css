@@ -157,33 +157,125 @@
         background-color: currentColor;
     }
 
-    /* The icon shows the current theme (aria-pressed is true in dark). On hover
-       it turns into the other one, and the box is hatched in that theme's
-       paper: the hatch gets the opposite colour-scheme, so --bg resolves to
-       the theme you would switch to. */
+    /* The theme toggle's icon has four looks, chosen by data-shown (set in
+       theme.js, drawn from ThemeToggle.astro):
+         light  a sun            dark  a moon
+         sysL   a moon with a small sun in its bite, ringed by rays
+         sysD   the same pair, larger, no rays, the small sun hollow
+       Light and sysL share the ring of rays, so going between them leaves the
+       rays where they are. While the pointer or focus is on the button,
+       data-shown is the look a click would give. Nothing spins: shapes fade
+       and scale, and rays slide out along their own lines. */
+    .theme-toggle__icon {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .theme-toggle__icon * {
+        transform-box: view-box;
+        transform-origin: 12px 12px;
+    }
+
+    .theme-toggle__sun,
+    .theme-toggle__moon,
+    .theme-toggle__pair path,
+    .theme-toggle__pair-sun {
+        fill: currentColor;
+    }
+
+    .theme-toggle__sun,
+    .theme-toggle__moon,
+    .theme-toggle__pair {
+        opacity: 0;
+    }
+
+    .theme-toggle__sun,
+    .theme-toggle__moon,
+    .theme-toggle__pair,
+    .theme-toggle__pair-sun {
+        transition: transform 0.35s ease, opacity 0.35s ease, fill 0.35s ease;
+    }
+
     .theme-toggle__sun,
     .theme-toggle__moon {
-        transform-box: fill-box;
-        transform-origin: center;
-        transition: transform 0.35s ease, opacity 0.35s ease;
+        transform: scale(0.4);
     }
 
-    .theme-toggle[aria-pressed="true"] .theme-toggle__sun,
-    .theme-toggle[aria-pressed="false"] .theme-toggle__moon {
-        opacity: 0;
-        transform: rotate(-90deg) scale(0.4);
+    /* The pair is scaled about the middle of the icon, not its own origin. */
+    .theme-toggle__pair {
+        transform-origin: 0 0;
+        transform: translate(12px, 12px) scale(0.4) translate(-12.4px, -11.8px);
     }
 
-    .theme-toggle:is(:hover, :focus-visible)[aria-pressed="true"] .theme-toggle__sun,
-    .theme-toggle:is(:hover, :focus-visible)[aria-pressed="false"] .theme-toggle__moon {
+    .theme-toggle[data-shown="light"] .theme-toggle__sun,
+    .theme-toggle[data-shown="dark"] .theme-toggle__moon {
         opacity: 1;
         transform: none;
     }
 
-    .theme-toggle:is(:hover, :focus-visible)[aria-pressed="true"] .theme-toggle__moon,
-    .theme-toggle:is(:hover, :focus-visible)[aria-pressed="false"] .theme-toggle__sun {
+    .theme-toggle:is([data-shown="sysL"], [data-shown="sysD"]) .theme-toggle__pair {
+        opacity: 1;
+    }
+
+    .theme-toggle[data-shown="sysL"] .theme-toggle__pair {
+        transform: translate(12px, 12px) scale(0.58) translate(-12.4px, -11.8px);
+    }
+
+    .theme-toggle[data-shown="sysD"] .theme-toggle__pair {
+        transform: translate(12px, 12px) scale(0.95) translate(-12.4px, -11.8px);
+    }
+
+    .theme-toggle[data-shown="sysD"] .theme-toggle__pair-sun {
+        fill: transparent;
+    }
+
+    /* Rays: hidden ones sit tucked in towards the middle. */
+    .theme-toggle__ray {
         opacity: 0;
-        transform: rotate(90deg) scale(0.4);
+        transform: translate(calc(var(--dx) * -3px), calc(var(--dy) * -3px));
+    }
+
+    .theme-toggle:is([data-shown="light"], [data-shown="sysL"]) .theme-toggle__ray {
+        opacity: 1;
+        transform: none;
+    }
+
+    @keyframes ray-in {
+        from {
+            opacity: 0;
+            transform: translate(calc(var(--dx) * -3px), calc(var(--dy) * -3px));
+        }
+    }
+
+    @keyframes ray-out {
+        to {
+            opacity: 0;
+            transform: translate(calc(var(--dx) * 2.5px), calc(var(--dy) * 2.5px));
+        }
+    }
+
+    /* Rays radiate out as they appear, one after another round the ring, and
+       keep going outward as they leave. data-prev is only set after the first
+       change, so the first look is drawn still. */
+    .theme-toggle[data-prev]:is(
+            [data-shown="light"]:not([data-prev="sysL"]),
+            [data-shown="sysL"]:not([data-prev="light"])
+        )
+        .theme-toggle__ray {
+        animation: ray-in 0.45s ease-out calc(var(--i) * 22ms) both;
+    }
+
+    .theme-toggle:is([data-prev="light"], [data-prev="sysL"]):not([data-shown="light"], [data-shown="sysL"])
+        .theme-toggle__ray {
+        animation: ray-out 0.3s ease-in calc(var(--i) * 12ms) both;
+    }
+
+    /* The first look is set without animating into it (see theme.js). */
+    .theme-toggle.is-setting * {
+        transition: none !important;
     }
 
     /* The hatching behind an icon (IconHatch): drawn in on hover and focus, and
@@ -214,13 +306,13 @@
         stroke-dashoffset: 0;
     }
 
-    /* The theme toggle's hatching previews the other theme: it gets the opposite
-       colour-scheme, so --bg resolves to the theme you would switch to. */
-    .theme-toggle[aria-pressed="true"] .icon-hatch {
+    /* The theme toggle's hatching previews the theme a click gives: it gets that
+       theme's colour-scheme, so --bg resolves to it (data-next-scheme). */
+    .theme-toggle[data-next-scheme="light"] .icon-hatch {
         color-scheme: light;
     }
 
-    .theme-toggle[aria-pressed="false"] .icon-hatch {
+    .theme-toggle[data-next-scheme="dark"] .icon-hatch {
         color-scheme: dark;
     }
 

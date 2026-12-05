@@ -65,7 +65,7 @@ The header and navigation are drawn with the same pen elements: a pen circle rou
 Hovering or focusing another link draws the circle in there and takes it back from the current page, so the circle seems to move.
 The navigation lists Home, Blog and About; there is no Contact tab.
 
-The theme toggle's icon turns into the other one on hover, and its cell is hatched in the tone of the theme you would switch to.
+The theme toggle's icon turns into the one a click would give when you hover or focus it, and its cell is hatched in the tone of that theme.
 The hamburger is hatched the same way, and stays hatched while the menu is open.
 Under 680px the links fold into a menu opened by the hamburger button.
 `src/scripts/menu.js` runs it.
@@ -83,7 +83,12 @@ The styles are split under cascade layers into `tokens.css` (colours and other v
 === Light And Dark Themes
 
 A light ("recycled grey") and a dark palette, switched by the header toggle.
-The theme follows the system setting until you choose one, and `src/scripts/theme.js` remembers the choice.
+The header toggle cycles Light, Dark and System.
+System follows the operating system setting, and is what a visitor gets until they choose one.
+`src/scripts/theme.js` remembers a Light or Dark choice, and System forgets it.
+The icon shows the state: a sun for Light, a moon for Dark, and for System a moon with a small sun in its bite.
+In System the sun is solid and ringed by rays when the system is light, and hollow with no rays when it is dark.
+The rays radiate out and nothing spins.
 
 === Homepage
 
