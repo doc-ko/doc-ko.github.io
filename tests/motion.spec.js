@@ -1,6 +1,7 @@
 // With "reduce motion" on, nothing may keep moving: no looping animation, and
 // no transition longer than a blink. Most motion only starts on hover or click,
-// so the test hovers every tile, link and button and flips the theme first.
+// so the test hovers every tile, link and button and steps the theme toggle
+// through all three modes first.
 import { test, expect } from '@playwright/test';
 import { routes } from './routes.js';
 
@@ -16,17 +17,23 @@ for (const route of routes()) {
             const box = await element.boundingBox();
             if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
         }
-        await page.locator('.theme-toggle').click();
 
-        const moving = await page.evaluate(() =>
-            document
-                .getAnimations()
-                .filter((animation) => {
-                    const timing = animation.effect.getComputedTiming();
-                    return timing.iterations === Infinity || timing.duration > 10;
-                })
-                .map((animation) => `${animation.animationName ?? animation.transitionProperty} on ${animation.effect.target?.className?.baseVal ?? animation.effect.target?.className}`),
-        );
+        const moving = [];
+        // Light, dark, system, and back round: the rays radiate in and out on some of these.
+        for (let click = 0; click < 4; click++) {
+            await page.locator('.theme-toggle').click();
+            moving.push(
+                ...(await page.evaluate(() =>
+                    document
+                        .getAnimations()
+                        .filter((animation) => {
+                            const timing = animation.effect.getComputedTiming();
+                            return timing.iterations === Infinity || timing.duration > 10;
+                        })
+                        .map((animation) => `${animation.animationName ?? animation.transitionProperty} on ${animation.effect.target?.className?.baseVal ?? animation.effect.target?.className}`),
+                )),
+            );
+        }
         expect(moving).toEqual([]);
     });
 }
