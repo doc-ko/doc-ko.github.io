@@ -212,6 +212,7 @@ Rules to keep in mind:
 * Include at least one tag.
   The tag pages depend on `tags`.
 * Use `draft: true` if you want to keep a post out of public lists.
+* Add `tableStyle: pencil`, `ledger` or `bracket` to choose how the post's tables are ruled; see <<_tables>>.
 * Put images beside the Markdown file or in `public/`, then reference them from Markdown.
 
 The homepage doesn't link to the blog yet.
@@ -290,6 +291,49 @@ This is the one place text leaves the baseline, on purpose, so the grid check sk
 
 An unknown `field`, `variant`, `highlight`, `hatched` or `dot` value stops the build with a message that lists the choices.
 `src/lib/remarkDirectives.js` holds the plugin.
+
+=== Tables
+
+A Markdown table is ruled by hand, with the same pen strips as the notes and code brackets.
+Write it as usual:
+
+[source,markdown]
+----
+| Keys | What it does |
+| --- | --- |
+| `\ll` | Start or stop compiling. |
+| `\lv` | Open the PDF. |
+----
+
+The header is ruled twice in pen, the second pass a little lower and uneven, as if the pen went over it again.
+There are three styles for the rest:
+
+[cols="1,3",options="header"]
+|===
+| Style | Look
+
+| `pencil`
+| A pencil line under every row, closed by one at the bottom.
+The quietest, and the default.
+
+| `ledger`
+| A pen box round the table, with pencil lines between rows and between columns.
+
+| `bracket`
+| The pencil bracket that code blocks use, down the left with a hook at the top and bottom, and pencil lines between rows.
+|===
+
+Pick the style for one post with `tableStyle` in its frontmatter:
+
+[source,yaml]
+----
+tableStyle: ledger
+----
+
+To change the style for every post that does not name one, set `defaultTableStyle` in `src/lib/markdownPlugins.js`.
+An unknown style stops the build with a message that lists the choices.
+A table wider than the screen scrolls sideways inside its own box on a phone, and the box can be reached with the keyboard.
+`src/lib/remarkTables.js` holds the plugin.
 
 == 8. Mark AI-Generated Text
 
