@@ -619,6 +619,17 @@
     .tbl__scroll {
         max-width: 100%;
         overflow-x: auto;
+        /* Strips that run a little past a cell would otherwise count as
+           overflow and put a scrollbar under every table in browsers that
+           always show them. */
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: var(--pen) transparent;
+    }
+
+    /* The last column's strips stop at the edge of the box, for the same reason. */
+    .tbl :is(th, td):last-child > .drawn-edge--t {
+        width: calc(100% + var(--os) * 0.4);
     }
 
     .tbl__scroll:focus-visible {
