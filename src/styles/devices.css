@@ -604,6 +604,83 @@
         box-shadow: none;
     }
 
+    /* ---- Tables, ruled by hand. -------------------------------------------
+       remarkTables.js wraps each table and lays pen strips on its cells, so
+       every line here is an SVG and takes no space: rows stay whole units
+       tall. The style is a class on the box: tbl--pencil, tbl--ledger or
+       tbl--bracket. The box has a frame in the last two; pencil has only a
+       line along the bottom. */
+    .tbl {
+        margin-top: var(--u);
+    }
+
+    /* A wide table scrolls inside its own box (grid.js rounds the box up to
+       whole units if a scrollbar makes it taller). */
+    .tbl__scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .tbl__scroll:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 4px;
+    }
+
+    .tbl table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        line-height: var(--u);
+    }
+
+    .tbl th,
+    .tbl td {
+        min-width: 8.5rem;
+        padding: 0 var(--u) 0 0;
+        font-weight: inherit;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .tbl th:last-child,
+    .tbl td:last-child {
+        padding-right: 0;
+    }
+
+    /* The key column stays on one line. */
+    .tbl tbody td:first-child {
+        white-space: nowrap;
+    }
+
+    .tbl thead th {
+        color: var(--ink-strong);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    /* The second pass of the header rule: a little lower, so the two strokes
+       read as one thick, uneven line. */
+    .drawn-edge--again {
+        translate: 0 2.5px;
+    }
+
+    /* Ledger: a frame all round, and room between the lines and the words. */
+    .tbl--ledger :is(th, td) {
+        padding: 0 12px;
+    }
+
+    .tbl--ledger :is(th, td):last-child {
+        padding-right: 12px;
+    }
+
+    /* Bracket: the same unit of air above, below and at the left as a code block. */
+    .tbl--bracket {
+        padding: var(--u) 0 var(--u) var(--u);
+        --os: 1.5px;
+    }
+
     .quiet-links,
     .footer-links {
         display: flex;

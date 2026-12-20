@@ -3,7 +3,7 @@
 // a scrolling code block just drift off the dots.
 const UNIT = 24;
 const TOLERANCE = 0.5;
-const SELECTOR = '[data-grid-pad], main pre, main .katex-display, main img';
+const SELECTOR = '[data-grid-pad], main pre, main .katex-display, main img, main .tbl__scroll';
 
 // The extra bottom padding that rounds a box up to a whole number of units.
 // --grid-pad is part of the box's own height, so take it out before measuring.
