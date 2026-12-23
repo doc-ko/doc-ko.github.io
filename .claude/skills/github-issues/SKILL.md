@@ -26,7 +26,7 @@ Issues are public the moment they exist, so check the content, but don't ask fir
 - You are mining issues from TODOs, notes, or a review (many candidates, none asked for): list them with a line each and let the user pick before creating anything.
 
 Search for duplicates first (`search_issues`, or `gh issue list --search`).
-Read the relevant code before writing a bug, so the issue can name the likely cause and the file. A bug report that points at `src/styles/pages.css` is far easier to pick up than one that only describes the symptom.
+Read the relevant code before writing a bug, so the issue can name the likely cause and the file.
 
 Never put the contact email address in an issue. The site stores it reversed in `src/data/contact.js` to dodge scrapers, and a public issue would defeat that.
 
@@ -41,8 +41,6 @@ If neither fits, write a plain issue. Add a section to a template only when a re
 Link other issues with `#N` and design artifacts by URL.
 If the work changes `homepage.yaml` or components, add a line saying the docs under `docs/modules/ROOT/pages/` need updating in the same change, as `AGENTS.md` requires.
 
-Issue numbers share one sequence with pull requests, so the first issue may not be #1. Say so if the user is surprised by a high number.
-
 ## Labels
 
 The repo has GitHub's defaults plus two custom labels:
@@ -56,7 +54,7 @@ The repo has GitHub's defaults plus two custom labels:
 | `content` | Copy and written content |
 | `question` | Open decisions that need discussion |
 
-Set labels when creating: `issue_write` takes a `labels` array, and `gh issue create` takes `--label`. That saves a second call.
+Set labels when creating: `issue_write` takes a `labels` array, and `gh issue create` takes `--label`.
 Check `gh label list` before assuming a label exists.
 Create a missing one with `gh label create <name> --color <hex> --description "..."` rather than skipping it, but prefer an existing label when one fits.
 Work can carry more than one label (an implementation of a design is `enhancement` and `design`).
@@ -70,19 +68,17 @@ Use GitHub's native links instead of prose, so progress shows up on the parent.
 - **Blocked by** (one issue waits on another's decision):
   `gh api -X POST repos/OWNER/REPO/issues/BLOCKED/dependencies/blocked_by -F issue_id=<blocking database id>`
 
-Both calls take the issue's database `id`, not its number.
-Get it from the MCP create response, or with `gh api repos/OWNER/REPO/issues/N --jq .id`.
+Both calls take the issue's database `id` (see "Pick a route"), not its number.
 Use `-F` (not `-f`) so the id is sent as a number.
 
-Choose the relationship by meaning. A sub-issue means the parent is not finished until the child is, so use it for an umbrella and its implementation. Use blocked-by for "cannot start or finish until that is decided".
-Mention in the issue body when a relationship exists, so it reads correctly outside GitHub's UI.
-Standalone bugs and small tasks need no relationship. Planned work often does: use a sub-issue for an umbrella and its implementation, and blocked-by when one decision gates another.
-Add a link only when the dependency is real, not to make issues look connected.
+Choose by meaning: a sub-issue means the parent is not finished until the child is (an umbrella and its implementation); blocked-by means "cannot start or finish until that is decided".
+Mention the relationship in the issue body too, so it reads correctly outside GitHub's UI.
+Add a link only when the dependency is real. Standalone bugs and small tasks need none.
 
 ## Linking to PRs
 
-Pull requests are handled by the `git-commit` skill, which covers branches, commits and opening the PR.
-The only issue-side rule is to write `Closes #N` in the PR body so merging closes the issue, and to link related issues with `#N`.
+The `git-commit` skill covers branches, commits and opening the PR.
+On the issue side, write `Closes #N` in the PR body so merging closes the issue, and link related issues with `#N`.
 
 ## Updating
 
