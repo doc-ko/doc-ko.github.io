@@ -143,6 +143,7 @@ The blog and tag pages are still there, ready for new posts; `/blog/` shows a "N
 === Local Agent Tooling
 
 The repo includes the `agent-browser` skill under `.agents/skills/`, recorded in `skills-lock.json`, and agent instructions in `AGENTS.md`.
+A symlink in `.claude/skills/` points to that skill, because Claude Code loads project skills from there.
 None of it affects the public website.
 
 == Most Important Files
